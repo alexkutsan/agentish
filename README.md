@@ -1,6 +1,8 @@
-# Crystal Agent
+# Agentish
 
-LLM agent with MCP (Model Context Protocol) server support.
+CLI for AI agents with MCP (Model Context Protocol) server support.
+
+Built on top of [AgentKit](https://github.com/alexkutsan/AgentKit) library.
 
 ## Installation
 
@@ -12,13 +14,13 @@ LLM agent with MCP (Model Context Protocol) server support.
 ### Build from source
 
 ```bash
-git clone https://github.com/your-org/crystal_agent.git
-cd crystal_agent
+git clone https://github.com/alexkutsan/agentish.git
+cd agentish
 shards install
 shards build --release
 ```
 
-Binary will be at `./bin/crystal_agent`.
+Binary will be at `./bin/agentish`.
 
 ---
 
@@ -27,8 +29,8 @@ Binary will be at `./bin/crystal_agent`.
 ### 1. Create configuration
 
 ```bash
-mkdir -p ~/.config/crystal_agent
-cat > ~/.config/crystal_agent/config.json << 'EOF'
+mkdir -p ~/.config/agentish
+cat > ~/.config/agentish/config.json << 'EOF'
 {
   "openaiApiKey": "sk-your-api-key-here",
   "openaiModel": "gpt-4o"
@@ -39,7 +41,7 @@ EOF
 ### 2. Run the agent
 
 ```bash
-./bin/crystal_agent -p "Hello! How are you?"
+./bin/agentish -p "Hello! How are you?"
 ```
 
 ---
@@ -48,19 +50,19 @@ EOF
 
 ```bash
 # Direct prompt
-./bin/crystal_agent -p "Your question"
+./bin/agentish -p "Your question"
 
 # Prompt from file
-./bin/crystal_agent prompt.txt
+./bin/agentish prompt.txt
 
 # Output to file
-./bin/crystal_agent -p "Generate a list" -o result.txt
+./bin/agentish -p "Generate a list" -o result.txt
 
 # Interactive mode
-./bin/crystal_agent -i
+./bin/agentish -i
 
 # Specify config
-./bin/crystal_agent -p "Question" -c /path/to/config.json
+./bin/agentish -p "Question" -c /path/to/config.json
 ```
 
 ### Options
@@ -167,8 +169,7 @@ On startup, the agent automatically connects to servers and registers available 
 ## Documentation
 
 - [USER_GUIDE.md](docs/USER_GUIDE.md) — detailed user guide
-- [DEVELOPERS_GUIDE.md](docs/DEVELOPERS_GUIDE.md) — for project contributors
-- [INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md) — using as a library
+- [AgentKit](https://github.com/alexkutsan/AgentKit) — library documentation
 
 ---
 

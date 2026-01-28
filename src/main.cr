@@ -1,6 +1,6 @@
 require "option_parser"
 require "log"
-require "./agent_kit"
+require "agent_kit"
 require "./agentish/config_loader"
 
 module Agentish

@@ -2,23 +2,24 @@ name: agentish
 version: 0.1.0
 
 description: |
-  Crystal Agent - AI agent library with MCP (Model Context Protocol) support.
-  Use as a library with event-based API or as a CLI tool.
+  Agentish - CLI for AI agents with MCP (Model Context Protocol) support.
+  Built on top of AgentKit library.
 
 authors:
   - Your Name <your@email.com>
 
-homepage: https://github.com/your-org/crystal_agent
-repository: https://github.com/your-org/crystal_agent
-documentation: https://github.com/your-org/crystal_agent/blob/main/docs/INTEGRATION_GUIDE.md
+homepage: https://github.com/alexkutsan/agentish
+repository: https://github.com/alexkutsan/agentish
+documentation: https://github.com/alexkutsan/agentish/blob/main/docs/USER_GUIDE.md
 
 crystal: ">= 1.19.0"
 
 license: MIT
 
 dependencies:
-  mcprotocol:
-    github: nobodywasishere/mcprotocol
+  agent_kit:
+    github: alexkutsan/AgentKit
+    branch: main
 
 development_dependencies:
   webmock:

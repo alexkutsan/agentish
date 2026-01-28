@@ -1,5 +1,5 @@
 #!/bin/bash
-# E2E Test Script for Crystal Agent
+# E2E Test Script for Agentish
 # This script runs the compiled binary against a real MCP server
 # and verifies the expected output.
 # Note: MCP server is started by justfile (_with-mcp-server recipe)
@@ -7,11 +7,11 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
-BIN="$PROJECT_DIR/bin/crystal_agent"
+BIN="$PROJECT_DIR/bin/agentish"
 TEST_CONFIG="$PROJECT_DIR/config/test_mcp_servers.json"
 TEMP_CONFIG=""
 PROMPTS_DIR="$PROJECT_DIR/scripts/test_prompts"
-RESULTS_DIR="/tmp/crystal_agent_e2e_results"
+RESULTS_DIR="/tmp/agentish_e2e_results"
 
 # Colors for output
 RED='\033[0;31m'
@@ -53,7 +53,7 @@ check_prerequisites() {
         api_host="${OPENAI_API_HOST:-https://api.openai.com}"
         model="${OPENAI_MODEL:-gpt-4o}"
 
-        TEMP_CONFIG="/tmp/crystal_agent_e2e_config.json"
+        TEMP_CONFIG="/tmp/agentish_e2e_config.json"
         cat > "$TEMP_CONFIG" << EOF
 {
   "openaiApiKey": "${OPENAI_API_KEY}",
@@ -223,7 +223,7 @@ test_help_flag() {
 # Main
 main() {
     echo "========================================"
-    echo "Crystal Agent E2E Tests"
+    echo "Agentish E2E Tests"
     echo "========================================"
     echo ""
     
