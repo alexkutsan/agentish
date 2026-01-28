@@ -85,5 +85,5 @@ jobs:
       - name: Upload binary
         uses: actions/upload-artifact@v6
         with:
-          name: crystal_agent-linux-x64
-          path: bin/crystal_agent
+          name: agentish-linux-x64
+          path: bin/agentish

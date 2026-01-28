@@ -1,6 +1,8 @@
-# Crystal Agent — User Guide
+# Agentish — User Guide
 
-LLM agent written in Crystal with MCP (Model Context Protocol) server support.
+CLI for AI agents with MCP (Model Context Protocol) server support.
+
+Built on top of [AgentKit](https://github.com/alexkutsan/AgentKit) library.
 
 ## Quick Start
 
@@ -8,8 +10,8 @@ LLM agent written in Crystal with MCP (Model Context Protocol) server support.
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/crystal_agent.git
-cd crystal_agent
+git clone https://github.com/alexkutsan/agentish.git
+cd agentish
 
 # Install dependencies and build
 shards install
@@ -103,7 +105,7 @@ On startup the agent:
       - query: Execute SQL query
 =============================
 
-Crystal Agent v0.1.0 - Interactive Mode
+Agentish v0.1.0 - Interactive Mode
 Type your prompts below. Press Ctrl-C to exit.
 
 > Read file /etc/hostname
@@ -163,7 +165,7 @@ Agent looks for config in the following locations (in priority order):
 
 ## MCP Servers
 
-Crystal Agent connects to MCP servers via HTTP Streamable transport or stdio transport and automatically registers available tools.
+Agentish connects to MCP servers via HTTP Streamable transport or stdio transport and automatically registers available tools.
 Legacy `/sse` and `type: "sse"` variants are not supported.
 
 ### MCP Server Configuration
@@ -225,7 +227,7 @@ When calling tools, the agent outputs information to stdout:
 
 ## Provider Compatibility
 
-Crystal Agent is compatible with any OpenAI-compatible API:
+Agentish is compatible with any OpenAI-compatible API:
 
 | Provider | `openaiApiHost` |
 |----------|-----------------|
@@ -243,8 +245,8 @@ Logging is configured via environment variables (not via config file):
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `CRYSTAL_AGENT_LOG_LEVEL` | Log level: debug, info, warn, error | `warn` |
-| `CRYSTAL_AGENT_LOG_FILE` | Log file | stderr |
+| `AGENTISH_LOG_LEVEL` | Log level: debug, info, warn, error | `warn` |
+| `AGENTISH_LOG_FILE` | Log file | stderr |
 
 ### Log Levels
 
@@ -259,13 +261,13 @@ Logging is configured via environment variables (not via config file):
 
 ```bash
 # Enable debug logging
-CRYSTAL_AGENT_LOG_LEVEL=debug ./bin/agentish prompt.txt
+AGENTISH_LOG_LEVEL=debug ./bin/agentish prompt.txt
 
 # Output logs to file
-CRYSTAL_AGENT_LOG_FILE=/var/log/crystal_agent.log ./bin/agentish prompt.txt
+AGENTISH_LOG_FILE=/var/log/agentish.log ./bin/agentish prompt.txt
 
 # Combination
-CRYSTAL_AGENT_LOG_LEVEL=debug CRYSTAL_AGENT_LOG_FILE=agent.log ./bin/agentish -i
+AGENTISH_LOG_LEVEL=debug AGENTISH_LOG_FILE=agent.log ./bin/agentish -i
 ```
 
 ---
@@ -320,7 +322,7 @@ Check `openaiApiKey` in config.
 ### MCP Server Not Connecting
 
 1. Make sure the server is running and accessible at the specified URL
-2. Check logs with `CRYSTAL_AGENT_LOG_LEVEL=debug`
+2. Check logs with `AGENTISH_LOG_LEVEL=debug`
 3. Check headers if authorization is required
 
 ### Request Timeout

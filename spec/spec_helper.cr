@@ -1,5 +1,3 @@
 require "spec"
-
-require "../src/agent_kit/config"
-require "../src/logger"
+require "agent_kit"
 require "../src/agentish/config_loader"

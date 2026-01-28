@@ -1,4 +1,5 @@
 require "json"
+require "agent_kit"
 
 module Agentish
   struct ConfigFile
