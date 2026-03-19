@@ -6,6 +6,9 @@ Built on top of [AgentKit](https://github.com/alexkutsan/AgentKit) library.
 
 ## Installation
 
+
+Changes
+
 ### Requirements
 
 - Crystal >= 1.19.0
