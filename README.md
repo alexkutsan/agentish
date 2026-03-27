@@ -11,6 +11,9 @@ Built on top of [AgentKit](https://github.com/alexkutsan/AgentKit) library.
 - Crystal >= 1.19.0
 - OpenAI API key (or compatible provider)
 
+sdkjnvwdfv
+jsd;
+
 ### Build from source
 
 ```bash
